@@ -2,7 +2,7 @@
 
 A simple flash card demo app for learning through repetition.
 
-The product is intentionally minimal: create cards, organize cards, and practice cards.
+The app is intentionally minimal: create cards manually, generate cards with an LLM, organize cards into sets, and practice.
 
 ## Product Goal
 
@@ -30,32 +30,33 @@ If no usable focus words are provided, generation falls back to general level-ap
 - Target language: Spanish
 
 ### Features
-1. Manual card creation
-- User writes front and back text pairs directly.
 
-2. LLM card generation
-- User can optionally provide one or more focus words.
-- If focus words are usable, generation tries to use them naturally in target-language sentences.
-- If no focus words are provided, or the provided focus words are unusable, generation falls back to general level-appropriate sentences.
-- The app calls OpenAI and receives sentence-pair cards.
-- Generated cards go through a simple agentic loop:
-  - Generator produces candidate cards.
-  - Validator reviews each card with a strict valid or invalid decision.
-  - Invalid cards get one retry pass.
-  - Only accepted cards are saved.
+1. **Manual card creation**
+    - User writes front and back text pairs directly.
 
-3. Persistence
-- Manual and generated cards are stored locally in the same card store.
+2. **LLM card generation**
+    - User can optionally provide one or more focus words.
+    - If focus words are usable, generation tries to use them naturally in target-language sentences.
+    - If no focus words are provided, or the provided focus words are unusable, generation falls back to general level-appropriate sentences.
+    - The app calls OpenAI and receives sentence-pair cards.
+    - Generated cards go through a simple agentic loop:
+        - Generator produces candidate cards.
+        - Validator reviews each card with a strict valid or invalid decision.
+        - Invalid cards get one retry pass.
+        - Only accepted cards are saved.
 
-4. Card sets
-- Users create named sets and assign cards to sets.
-- If no set is selected during creation, the card is saved as unassigned (there is no implicit default set).
+3. **Persistence**
+    - Manual and generated cards are stored locally in the same card store.
 
-5. Practice by set
-- User selects a set.
-- The app shows cards in random order.
-- The app first shows the front side, then reveals the back side.
-- The app should also support practicing all cards, including unassigned cards.
+4. **Card sets**
+    - Users create named sets and assign cards to sets.
+    - If no set is selected during creation, the card is saved as unassigned (there is no implicit default set).
+
+5. **Practice by set**
+    - User selects a set.
+    - The app shows cards in random order.
+    - The app first shows the front side, then reveals the back side.
+    - The app should also support practicing all cards, including unassigned cards.
 
 ## Storage (Local)
 
